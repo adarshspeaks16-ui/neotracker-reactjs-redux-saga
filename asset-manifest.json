@@ -1,0 +1,22 @@
+{
+  "files": {
+    "main.css": "/neotracker-reactjs-redux-saga/static/css/main.fc465aed.chunk.css",
+    "main.js": "/neotracker-reactjs-redux-saga/static/js/main.b311f4bc.chunk.js",
+    "main.js.map": "/neotracker-reactjs-redux-saga/static/js/main.b311f4bc.chunk.js.map",
+    "runtime-main.js": "/neotracker-reactjs-redux-saga/static/js/runtime-main.5e4c5a70.js",
+    "runtime-main.js.map": "/neotracker-reactjs-redux-saga/static/js/runtime-main.5e4c5a70.js.map",
+    "static/js/2.329ef4ce.chunk.js": "/neotracker-reactjs-redux-saga/static/js/2.329ef4ce.chunk.js",
+    "static/js/2.329ef4ce.chunk.js.map": "/neotracker-reactjs-redux-saga/static/js/2.329ef4ce.chunk.js.map",
+    "index.html": "/neotracker-reactjs-redux-saga/index.html",
+    "precache-manifest.7004810570844e00508c4434f4a70952.js": "/neotracker-reactjs-redux-saga/precache-manifest.7004810570844e00508c4434f4a70952.js",
+    "service-worker.js": "/neotracker-reactjs-redux-saga/service-worker.js",
+    "static/css/main.fc465aed.chunk.css.map": "/neotracker-reactjs-redux-saga/static/css/main.fc465aed.chunk.css.map",
+    "static/js/2.329ef4ce.chunk.js.LICENSE.txt": "/neotracker-reactjs-redux-saga/static/js/2.329ef4ce.chunk.js.LICENSE.txt"
+  },
+  "entrypoints": [
+    "static/js/runtime-main.5e4c5a70.js",
+    "static/js/2.329ef4ce.chunk.js",
+    "static/css/main.fc465aed.chunk.css",
+    "static/js/main.b311f4bc.chunk.js"
+  ]
+}
