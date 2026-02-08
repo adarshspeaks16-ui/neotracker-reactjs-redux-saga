@@ -1,0 +1,30 @@
+.text-darkgreen {
+  color: #00d084;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.date-container {
+  background: linear-gradient(135deg, rgba(22, 33, 62, 0.8) 0%, rgba(15, 52, 96, 0.6) 100%);
+  border: 1px solid rgba(100, 200, 255, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  backdrop-filter: blur(10px);
+}
+
+.date-picker {
+  background: rgba(100, 200, 255, 0.1);
+  border: 1px solid rgba(100, 200, 255, 0.3);
+  color: #64c8ff;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.date-picker:hover {
+  border-color: rgba(100, 200, 255, 0.5);
+  box-shadow: 0 4px 15px rgba(100, 200, 255, 0.15);
+}

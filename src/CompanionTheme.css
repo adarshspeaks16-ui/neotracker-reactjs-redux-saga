@@ -1,0 +1,595 @@
+/* Dark Space-Themed Companion UI */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0a0e27 0%, #16213e 50%, #0f3460 100%);
+  color: #e8e8e8;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+}
+
+/* Stars removed from body - moved to companion-container */
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 200, 255, 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 200, 255, 0.6);
+}
+
+/* Main container */
+.companion-container {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #0a0e27 0%, #16213e 50%, #0f3460 100%);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.companion-container::before {
+  content: '';
+  display: none;
+}
+
+/* Floating Asteroids - Hidden */
+.companion-container::after {
+  content: '';
+  display: none;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: #64c8ff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+p {
+  line-height: 1.6;
+  color: #d0d0d0;
+}
+
+/* Verdict badge */
+.verdict-badge {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.verdict-safe {
+  background: linear-gradient(135deg, #00d084 0%, #00a86b 100%);
+  color: white;
+  border-left: 4px solid #00ff99;
+}
+
+.verdict-mild {
+  background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+  color: white;
+  border-left: 4px solid #ffb700;
+}
+
+.verdict-watch {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  border-left: 4px solid #ff7f7f;
+}
+
+.verdict-concern {
+  background: linear-gradient(135deg, #b30000 0%, #8b0000 100%);
+  color: white;
+  border-left: 4px solid #ff4444;
+}
+
+/* Card styling */
+.companion-card {
+  background: linear-gradient(135deg, rgba(22, 33, 62, 0.8) 0%, rgba(15, 52, 96, 0.6) 100%);
+  border: 1px solid rgba(100, 200, 255, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.companion-card::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 0;
+  right: 0;
+  bottom: -10%;
+  background-image: 
+    radial-gradient(4px 4px at 10% 10%, #ffd966 0%, rgba(255,217,102,0) 70%),
+    radial-gradient(3px 3px at 30% 30%, #fff3b0 0%, rgba(255,243,176,0) 70%),
+    radial-gradient(4px 4px at 50% 50%, #ffea8a 0%, rgba(255,234,138,0) 70%),
+    radial-gradient(3px 3px at 70% 20%, #ffe599 0%, rgba(255,229,153,0) 70%),
+    radial-gradient(3px 3px at 85% 65%, #ffd966 0%, rgba(255,217,102,0) 70%),
+    radial-gradient(3px 3px at 25% 75%, #fff3b0 0%, rgba(255,243,176,0) 70%),
+    radial-gradient(4px 4px at 60% 40%, #ffea8a 0%, rgba(255,234,138,0) 70%);
+  background-repeat: repeat;
+  background-size: 60px 60px;
+  pointer-events: none;
+  animation: starShowerBg 6s linear infinite;
+  opacity: 0.9;
+  z-index: 1;
+}
+
+.companion-card:hover::before {
+  animation: starShower 2.5s ease-in infinite;
+}
+
+.companion-card:hover {
+  border-color: rgba(100, 200, 255, 0.5);
+  box-shadow: 0 12px 48px rgba(100, 200, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.companion-card.featured {
+  border-color: rgba(100, 200, 255, 0.6);
+  box-shadow: 0 12px 48px rgba(100, 200, 255, 0.25);
+}
+
+/* Header styling */
+.companion-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.companion-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #64c8ff 0%, #00d084 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: cosmicGlow 4s ease-in-out infinite;
+}
+
+.companion-header p {
+  font-size: 1.1rem;
+  color: #a8a8a8;
+  margin-bottom: 1rem;
+}
+
+.date-selector {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: rgba(100, 200, 255, 0.1);
+  border: 1px solid rgba(100, 200, 255, 0.3);
+  border-radius: 6px;
+  color: #64c8ff;
+  font-weight: 600;
+}
+
+/* Countdown styling */
+.countdown-display {
+  background: linear-gradient(135deg, rgba(100, 200, 255, 0.1) 0%, rgba(100, 100, 200, 0.1) 100%);
+  border: 2px solid rgba(100, 200, 255, 0.4);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  margin: 1.5rem 0;
+  animation: pulse 2s infinite;
+}
+
+.countdown-display h3 {
+  color: #00d084;
+  margin-bottom: 0.5rem;
+}
+
+.countdown-time {
+  font-size: 2.5rem;
+  color: #64c8ff;
+  font-weight: 700;
+  font-family: 'Monaco', 'Menlo', monospace;
+}
+
+.countdown-label {
+  color: #a8a8a8;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* Companion message */
+.companion-message {
+  background: linear-gradient(135deg, rgba(0, 208, 132, 0.1) 0%, rgba(100, 200, 255, 0.1) 100%);
+  border-left: 4px solid #00d084;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  font-size: 1.1rem;
+  color: #e8e8e8;
+  font-style: italic;
+  animation: slideIn 0.8s ease-out;
+}
+
+/* Asteroid feed */
+.asteroids-feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.asteroid-card {
+  background: linear-gradient(135deg, rgba(22, 33, 62, 0.9) 0%, rgba(15, 52, 96, 0.7) 100%);
+  border: 1px solid rgba(100, 200, 255, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.asteroid-card::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 0;
+  right: 0;
+  bottom: -10%;
+  background-image: 
+    radial-gradient(4px 4px at 12% 18%, #ffd966 0%, rgba(255,217,102,0) 70%),
+    radial-gradient(3px 3px at 28% 36%, #fff3b0 0%, rgba(255,243,176,0) 70%),
+    radial-gradient(4px 4px at 52% 52%, #ffea8a 0%, rgba(255,234,138,0) 70%),
+    radial-gradient(3px 3px at 72% 18%, #ffe599 0%, rgba(255,229,153,0) 70%),
+    radial-gradient(3px 3px at 86% 62%, #ffd966 0%, rgba(255,217,102,0) 70%),
+    radial-gradient(3px 3px at 32% 78%, #fff3b0 0%, rgba(255,243,176,0) 70%);
+  background-repeat: repeat;
+  background-size: 50px 50px;
+  pointer-events: none;
+  animation: starShowerBg 5.5s linear infinite;
+  opacity: 0.85;
+  z-index: 1;
+}
+
+.asteroid-card:hover::before {
+  animation: starShower 3s ease-in infinite;
+  opacity: 0.8;
+}
+
+.asteroid-card:hover {
+  border-color: rgba(100, 200, 255, 0.5);
+  box-shadow: 0 12px 48px rgba(100, 200, 255, 0.2);
+  transform: translateY(-4px);
+}
+
+.asteroid-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.asteroid-name {
+  color: #64c8ff;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.asteroid-verdict {
+  padding: 0.35rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.asteroid-card-body {
+  position: relative;
+  z-index: 1;
+}
+
+.asteroid-detail {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.asteroid-detail-label {
+  color: #ffd966;
+}
+
+.asteroid-detail-value {
+  color: #00d084;
+}
+
+.asteroid-reason {
+  color: #d0d0d0;
+  font-size: 0.95rem;
+  font-style: italic;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(100, 200, 255, 0.1);
+  line-height: 1.5;
+}
+
+/* Category section */
+.category-section {
+  margin: 3rem 0;
+}
+
+.category-title {
+  font-size: 1.5rem;
+  color: #64c8ff;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(100, 200, 255, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.category-icon {
+  font-size: 1.5rem;
+}
+
+/* Confidence indicator */
+.confidence-indicator {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  background: rgba(100, 200, 255, 0.1);
+  border: 1px solid rgba(100, 200, 255, 0.3);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #64c8ff;
+  margin-top: 0.5rem;
+}
+
+.confidence-high {
+  border-color: #00d084;
+  background: rgba(0, 208, 132, 0.1);
+  color: #00d084;
+}
+
+.confidence-medium {
+  border-color: #ffa500;
+  background: rgba(255, 165, 0, 0.1);
+  color: #ffa500;
+}
+
+.confidence-low {
+  border-color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+  color: #ff6b6b;
+}
+
+/* Loading state */
+.loading-spinner {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(100, 200, 255, 0.2);
+  border-top-color: #64c8ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1rem;
+}
+
+.loading-text {
+  color: #a8a8a8;
+  font-size: 1.1rem;
+}
+
+/* Error state */
+.error-message {
+  background: rgba(255, 107, 107, 0.1);
+  border: 2px solid #ff6b6b;
+  border-radius: 8px;
+  padding: 1.5rem;
+  color: #ff9999;
+  text-align: center;
+  margin: 2rem 0;
+}
+
+/* Button styling */
+.btn-companion {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #64c8ff 0%, #00d084 100%);
+  color: #0a0e27;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.btn-companion:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(100, 200, 255, 0.3);
+}
+
+.btn-companion:active {
+  transform: translateY(0);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(100, 200, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(100, 200, 255, 0.4);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Star Twinkling Animation */
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Nebula Pulsing Animation */
+@keyframes nebulaPulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Asteroids Floating Animation */
+@keyframes asteroidsFloat {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateX(40px) translateY(-30px) rotate(45deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateX(20px) translateY(50px) rotate(90deg);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translateX(-30px) translateY(20px) rotate(180deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(360deg);
+    opacity: 0.6;
+  }
+}
+
+/* Cosmic Glow Animation */
+@keyframes cosmicGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(100, 200, 255, 0.5), 
+                 0 0 20px rgba(100, 200, 255, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(100, 200, 255, 0.8), 
+                 0 0 40px rgba(100, 200, 255, 0.5),
+                 0 0 60px rgba(0, 208, 132, 0.3);
+  }
+}
+
+/* Star Shower Animation */
+@keyframes starShower {
+  0% {
+    transform: translateY(-100%) translateX(0) scaleY(1);
+    opacity: 1;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(100%) translateX(20px) scaleY(0.5);
+    opacity: 0;
+  }
+}
+
+/* Continuous background-position star shower */
+@keyframes starShowerBg {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 200%;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .companion-header h1 {
+    font-size: 2rem;
+  }
+
+  .asteroids-feed {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-time {
+    font-size: 2rem;
+  }
+
+  .verdict-badge {
+    font-size: 1rem;
+    padding: 0.6rem 1.2rem;
+  }
+}

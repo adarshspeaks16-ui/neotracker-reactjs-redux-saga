@@ -1,0 +1,20 @@
+.bg-0a3a6b {
+  background: linear-gradient(135deg, #0a3a6b 0%, #0f3460 100%);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #64c8ff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.page-heading {
+  font-size: 2.5rem;
+  color: #64c8ff;
+  margin: 1.5rem 0;
+  text-shadow: 0 0 10px rgba(100, 200, 255, 0.3);
+  background: linear-gradient(135deg, #64c8ff 0%, #00d084 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

@@ -1,0 +1,319 @@
+{
+	"info": {
+		"_postman_id": "neotracker-api-collection",
+		"name": "NEOTracker API Collection",
+		"description": "API collection for testing NEOTracker React application endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "User Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/logout",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "logout"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/me",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "me"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Near Earth Objects (NEO)",
+			"item": [
+				{
+					"name": "Get Today's NEOs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/neo/today",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "neo", "today"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get NEOs by Date Range",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/neo/range?start_date=2024-01-01&end_date=2024-01-07",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "neo", "range"],
+							"query": [
+								{
+									"key": "start_date",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "end_date",
+									"value": "2024-01-07"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get NEO Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/neo/{{neoId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "neo", "{{neoId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Wishlist",
+			"item": [
+				{
+					"name": "Get User Wishlist",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/wishlist",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "wishlist"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add NEO to Wishlist",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"neoId\": \"12345\",\n  \"name\": \"Asteroid Name\",\n  \"notes\": \"Interesting asteroid to track\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/wishlist",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "wishlist"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove NEO from Wishlist",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/wishlist/{{wishlistId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "wishlist", "{{wishlistId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "NASA API Proxy",
+			"item": [
+				{
+					"name": "Get NEO Feed from NASA",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/nasa/neo/feed?start_date=2024-01-01&end_date=2024-01-07",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "nasa", "neo", "feed"],
+							"query": [
+								{
+									"key": "start_date",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "end_date",
+									"value": "2024-01-07"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get NEO Lookup from NASA",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/nasa/neo/lookup/{{asteroidId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "nasa", "neo", "lookup", "{{asteroidId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-set auth token if available",
+					"if (pm.collectionVariables.get('authToken')) {",
+					"    pm.request.headers.add({",
+					"        key: 'Authorization',",
+					"        value: 'Bearer ' + pm.collectionVariables.get('authToken')",
+					"    });",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Store auth token from login response",
+					"if (pm.response.code === 200 && pm.request.url.path.includes('login')) {",
+					"    const response = pm.response.json();",
+					"    if (response.token) {",
+					"        pm.collectionVariables.set('authToken', response.token);",
+					"    }",
+					"}",
+					"",
+					"// Basic response validation",
+					"pm.test(\"Status code is successful\", function () {",
+					"    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+					"});"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3001"
+		},
+		{
+			"key": "authToken",
+			"value": ""
+		},
+		{
+			"key": "neoId",
+			"value": "12345"
+		},
+		{
+			"key": "wishlistId",
+			"value": "wishlist_123"
+		},
+		{
+			"key": "asteroidId",
+			"value": "3542519"
+		}
+	]
+}

@@ -1,0 +1,52 @@
+
+services:
+  # React application
+  neotracker-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - neotracker-network
+
+  # Development environment with hot reload
+  neotracker-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - neotracker-network
+    profiles:
+      - dev
+
+  # Mock API server (if needed)
+  api-server:
+    image: mockserver/mockserver:latest
+    ports:
+      - "1080:1080"
+    environment:
+      - MOCKSERVER_PROPERTY_FILE=/config/mockserver.properties
+    volumes:
+      - ./mock-config:/config
+    networks:
+      - neotracker-network
+    profiles:
+      - mock
+
+networks:
+  neotracker-network:
+    driver: bridge
+
+volumes:
+  node_modules:
